@@ -89,3 +89,32 @@ print("\n--- RESULTS ---")
 print("Total clients:", len(clients))
 print("Total income:", total_income)
 print("Extraction patients:", extraction_count)
+# Sort clients by total (highest to lowest)
+clients.sort(key=lambda x: x["total"], reverse=True)
+
+print("\n--- SORTED CLIENTS (Highest to Lowest) ---")
+for c in clients:
+    print(c["name"], "-", c["total"])
+
+
+# Search client by ID
+search_id = input("\nEnter ID to search: ")
+
+found = False
+
+for c in clients:
+
+    if c["id"] == search_id:
+        print("\nClient found:")
+        print("Name:", c["name"])
+        print("ID:", c["id"])
+        print("Phone:", c["phone"])
+        print("Client type:", c["client_type"])
+        print("Service:", c["service_type"])
+        print("Quantity:", c["quantity"])
+        print("Total:", c["total"])
+        found = True
+        break
+
+if not found:
+    print("Client not found")
